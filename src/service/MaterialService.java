@@ -36,4 +36,57 @@ public class MaterialService {
         return repository.excluir(id);
     }
 
+    public void atualizarMaterial(Long id, String novoNome,String novaDescricao, String novoLink, String novoTopico){
+        Material material = buscarPorId(id);
+        if (material == null) {
+            throw new IllegalArgumentException("Material não encontrado!");
+        }
+
+        //Atualizar Nome
+        String nomeFinal;
+        if (novoNome == null) {
+            nomeFinal = material.getNome();
+        } else {nomeFinal = novoNome;}
+
+        //Atualizar Descrição
+        String descricaoFinal;
+        if (novaDescricao == null){
+            descricaoFinal = material.getDescricao();
+        } else {descricaoFinal = novaDescricao;}
+
+        //Atualizar Link
+        String linkFinal;
+        if (novoLink == null) {
+            linkFinal = material.getLink();
+        } else {linkFinal = novoLink;}
+
+        //Atualizar Tópico
+        String topicoFinal;
+        if (novoTopico == null){
+            topicoFinal = material.getTopico();
+        } else {topicoFinal = novoTopico;}
+
+        Material materialFinal = new Material(nomeFinal,descricaoFinal,linkFinal,topicoFinal,material.getTags());
+
+        material.setNome(materialFinal.getNome());
+        material.setDescricao(materialFinal.getDescricao());
+        material.setLink(materialFinal.getLink());
+        material.setTopico(materialFinal.getTopico());
+    }
+
+    public boolean adicionarTag(Long id, String tag) {
+        Material material = buscarPorId(id);
+        if (material == null) {
+            throw new IllegalArgumentException("Material não encontrado!");
+        }
+        return material.adicionarTag(tag);
+    }
+
+    public boolean removerTag(Long id, String tag) {
+        Material material = buscarPorId(id);
+        if (material == null) {
+            throw new IllegalArgumentException("Material não encontrado!");
+        }
+        return material.removerTag(tag);
+    }
 }
